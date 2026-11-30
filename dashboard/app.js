@@ -357,7 +357,13 @@
     return el('div', { class: 'panel' },
       el('div', { class: 'table-wrap' },
         el('table', null,
-          el('caption', { class: 'sr', text: 'Pre-token protocols calibrated against live category mcap/TVL medians. Click any row for full valuation breakdown and farm playbook.' }),
+          el('caption', { class: 'sr' },
+            el('div', { text: 'Pre-token protocols calibrated against live category mcap/TVL medians. Click any row for full valuation breakdown and farm playbook.' }),
+            el('div', {
+              style: 'margin-top:4px;font-family:var(--font-mono);font-size:11.5px;color:var(--cyan)',
+              text: 'Implied FDV = TVL \u00D7 shrunk peer mcap/TVL median \u00D7 7d momentum \u00D7 chain breadth \u00D7 maturity \u2014 multiples calibrated from ' + DATA.live_comp_count + ' live peers, shrunk toward the market median (k=' + DATA.model.shrinkage_k + ')'
+            })
+          ),
           el('thead', null, el('tr', null,
             sortHeader('implied', 'Rank'),
             sortHeader('name', 'Protocol'),

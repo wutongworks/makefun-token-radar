@@ -1,4 +1,4 @@
-// Token Radar valuation model (peer-median-v2): live category peer-multiple calibration
+// Token Radar valuation model (peer-median-v3): live category peer-multiple calibration
 // with momentum, multi-chain breadth, maturity adjustments, confidence tiers, and category playbooks.
 
 export interface SnapshotProtocol {
@@ -40,7 +40,7 @@ export interface ModelConstants {
 export const MODEL: ModelConstants = {
   ratio_floor: 0.02,
   ratio_cap: 2.5,
-  shrinkage_k: 5,
+  shrinkage_k: 10,
   growth_weight: 0.35,
   growth_floor: -50,
   growth_cap: 100,
@@ -52,7 +52,7 @@ export const MODEL: ModelConstants = {
   unknown_age_days: 180,
 };
 
-export const MODEL_VERSION = 'peer-median-v2';
+export const MODEL_VERSION = 'peer-median-v3';
 export const EARLY_ROWS = 160;
 export const LIVE_ROWS = 36;
 
